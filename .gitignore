@@ -1,0 +1,59 @@
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# Python bytecode, tooling and test caches
+**/__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.pytest-tmp/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Streamlit local state and secrets
+.streamlit/
+
+# Runtime logs and diagnostic output
+logs/
+*.log
+*.jsonl
+
+# Local databases and backups
+database/*.db
+database/*.db-*
+database/*.sqlite
+database/*.sqlite3
+database/backups/
+
+# Generated data, reports and exports
+data/raw/*.csv
+data/processed/*
+!data/processed/.gitkeep
+*.xlsx
+*.xls
+*.tmp
+test-temp/
+tmp/
+
+# Editors
+.idea/
+.vscode/
+.agents/
+.codex/
+*.swp
+*.swo
+*.code-workspace
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
