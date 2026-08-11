@@ -389,7 +389,11 @@ No se incluyen capturas falsas o generadas automáticamente.
 
 ## Autor
 
-Proyecto personal de portfolio. Antes de publicarlo, reemplazá esta línea por tu nombre y enlaces profesionales.
+Julián Arosteguichar
+
+LinkedIn: https://www.linkedin.com/in/julianarosteguichar/
+GitHub: https://github.com/julianarosteguichar-cell
+
 
 ## Licencia
 
