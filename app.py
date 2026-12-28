@@ -29,6 +29,34 @@ from retail_intelligence.repositories import get_pipeline_runs, get_price_histor
 
 st.set_page_config(page_title="Retail Intelligence Platform", page_icon=":material/analytics:", layout="wide")
 
+
+english = st.toggle("English / Español", value=st.query_params.get("lang") == "en", key="english_view")
+if english:
+    st.caption("JULIÁN AROSTEGUICHAR    /    INTERACTIVE DEMO    /    SYNTHETIC DATA")
+    st.title("Retail price intelligence")
+    df = get_price_history(create_db_engine())
+    if df.empty:
+        st.info("No price history available.")
+        st.stop()
+    x,y = st.columns(2)
+    currency = x.selectbox("Currency",sorted(df.currency.unique()))
+    df = df[df.currency.eq(currency)]
+    model = y.selectbox("Product model",sorted(df.model.unique()))
+    data = df[df.model.eq(model)].sort_values("observed_at")
+    series = data.pivot_table(index="observed_at",columns="retailer",values="price",aggfunc="mean")
+    a,b,c = st.columns(3)
+    a.metric("Observations",len(data))
+    b.metric("Lowest price",f"{data.price.min():,.2f}")
+    c.metric("Highest price",f"{data.price.max():,.2f}")
+    trend,detail = st.tabs(["Price trend","Observations"])
+    with trend:
+        st.line_chart(series,x_label="Date",y_label=currency)
+    with detail:
+        out = data[["observed_at","model","retailer","price","currency"]]
+        st.dataframe(out,hide_index=True)
+        st.download_button("Download CSV",out.to_csv(index=False),"prices.csv")
+    st.stop()
+
 st.markdown(
     """
     <style>
